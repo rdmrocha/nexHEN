@@ -229,6 +229,12 @@ inline constexpr ToolboxItem toolbox_items[] = {
      "disc"},
     {"id_system", "id_config_disc_eject", "Eject Disc on Load", "toggle_switch",
      "Ejects the disc " NAME " was loaded from", "eject"},
+#ifdef __PROSPERO__
+    {"id_system", "id_licenseactivation", "Blu-ray License Activation", "link",
+     "Opens the console's own disc license activation page", "disc"},
+    {"id_system", "id_account_activation", "Account Activation", "button",
+     "Activates the current user's account offline", "system"},
+#endif
     {"id_system", "id_remote_play", "Remote Play", "button",
      "Pair a phone, PC or handheld with this console", "remote_play"},
     {"id_system", "id_config_debug_menu", "Debug Menu", "list",

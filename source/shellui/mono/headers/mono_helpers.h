@@ -48,6 +48,12 @@ void restore_version_string();
 void run_disc_pass();
 void run_clock_pass();
 void show_remote_play(MonoObject *scene, MonoObject *element = nullptr);
+#ifdef __PROSPERO__
+void report(MonoObject *element, const char *row, const char *toast);
+bool account_needs_activation();
+std::string account_status_text();
+void activate_account(MonoObject *element);
+#endif
 bool debug_row_needs_notice(MonoObject *element);
 bool debug_settings_pressed(MonoObject *scene);
 bool debug_notice_accepted();

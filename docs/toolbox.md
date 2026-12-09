@@ -96,6 +96,8 @@ A switch for each service in the [README](../README.md#services); each one start
 | Show Title IDs on Home Screen | Title ID on each game tile |
 | Close Disc Player on Load | Closes the disc player once nexHEN has loaded from it |
 | Eject Disc on Load | Ejects the disc nexHEN was loaded from |
+| Blu-ray License Activation | PS5, Full Menu only: opens the console's own disc license activation page |
+| Account Activation | PS5: activates the current user's account offline, which Remote Play needs; the account gets a new ID, so saves tied to the old one may not load |
 | Remote Play | Pair a phone, PC or handheld with the console |
 | Debug Menu | Off, Mini Menu or Full Menu of the console's own debug menu |
 

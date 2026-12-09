@@ -51,6 +51,7 @@ constexpr LinkedPage linked_pages[] = {
     {"id_plugins", "plugins.xml"},
     {"id_cheats", "cheats.xml"},
     {"id_config", "config.xml"},
+    {"id_licenseactivation", "stock_debug_settings_licenseactivation.xml"},
 };
 
 struct RowSlot {
@@ -96,6 +97,11 @@ std::string fan_reset_text() {
 std::string item_detail(const ToolboxItem &item) {
   if (!strcmp(item.id, "id_config_fan_reset"))
     return fan_reset_text();
+
+#ifdef __PROSPERO__
+  if (!strcmp(item.id, "id_account_activation"))
+    return account_status_text();
+#endif
 
 #ifdef __ORBIS__
   std::string text;
@@ -152,6 +158,13 @@ void append_item(XMLDocument &doc, XMLElement *list, const ToolboxItem &item,
 
   if (!strcmp(item.id, "id_button_update_toolbox"))
     set_confirm(element, update_confirm_text);
+
+#ifdef __PROSPERO__
+  if (!strcmp(item.id, "id_account_activation") && account_needs_activation())
+    set_confirm(element, "Activate this account offline? It gets a new "
+                         "account ID, so saves tied to the old one may no "
+                         "longer load.");
+#endif
 
   if (!strcmp(item.id, "id_dl_all_cheats"))
     set_confirm(element, "Download every cheat? This can take a while, and "
@@ -217,6 +230,11 @@ void append_page(XMLDocument &doc, XMLElement *list, const char *page) {
 
     if (!strcmp(item.id, "id_nexhen_debug_settings") &&
         number_setting(SHELLUI_NUMBER_DEBUG_MENU) == SHELLUI_DEBUG_MENU_OFF)
+      continue;
+
+    // The stock license page needs the full debug menu to work.
+    if (!strcmp(item.id, "id_licenseactivation") &&
+        number_setting(SHELLUI_NUMBER_DEBUG_MENU) != SHELLUI_DEBUG_MENU_FULL)
       continue;
 
 #ifdef __PROSPERO__

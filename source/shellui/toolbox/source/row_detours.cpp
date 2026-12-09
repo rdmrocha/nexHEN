@@ -447,6 +447,8 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
     ipc_send(ACTION, {(int32_t)ACTION_RESTART_DAEMON});
   } else if (id == "id_remote_play") {
     show_remote_play(current_setting_page(), element);
+  } else if (id == "id_account_activation") {
+    activate_account(element);
   } else if (id == "id_config_fan_reset") {
     int stock = config_integer("fan.stock", 0);
 
